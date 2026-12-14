@@ -82,15 +82,18 @@ require("mason").setup({})
 -- so you do NOT call vim.lsp.enable yourself. It only enables servers actually
 -- installed via Mason.
 require("mason-lspconfig").setup({
-    ensure_installed = { "zls", "clangd", "cmake", "ols", "omnisharp", "lua_ls", "slangd" },
+    ensure_installed = { "zls", "clangd", "neocmake", "ols", "omnisharp", "lua_ls", "slangd" },
+    automatic_enable = {
+        exclude = { "cmake" },
+    },
 })
 
 -- ---------------------------------------------------------------------------
 --  4. Per-server overrides via native vim.lsp.config
 -- ---------------------------------------------------------------------------
 -- vim.lsp.config() MERGES your overrides on top of nvim-lspconfig's defaults
--- (found in its lsp/ directory). Servers you don't list here (zls, cmake, ols,
--- omnisharp) still work with their defaults.
+-- (found in its lsp/ directory). Servers you don't list here (zls, neocmake,
+-- ols, omnisharp) still work with their defaults.
 
 vim.lsp.config("clangd", {
     cmd = { "clangd" },

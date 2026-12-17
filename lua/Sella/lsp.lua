@@ -36,6 +36,10 @@ vim.opt.completeopt = { "fuzzy", "menuone", "noselect", "popup" }
 -- Don't spam "match 1 of 5" messages in the command line.
 vim.opt.shortmess:append("c")
 
+-- Global LSP/diagnostic shortcuts (safe even before an LSP attaches)
+vim.keymap.set("n", "<leader>vq", vim.diagnostic.setqflist, { desc = "All diagnostics to quickfix" })
+vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "LSP code action" })
+
 -- ---------------------------------------------------------------------------
 --  2. Per-buffer keymaps + completion, set when any LSP attaches
 -- ---------------------------------------------------------------------------
@@ -54,7 +58,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "<leader>vd", vim.diagnostic.open_float, opts)
 
         -- Refactoring / actions
-        vim.keymap.set("n", "<leader>vca", vim.lsp.buf.code_action, opts)
         vim.keymap.set("n", "<leader>vrr", vim.lsp.buf.references, opts)
         vim.keymap.set("n", "<leader>vrn", vim.lsp.buf.rename, opts)
         vim.keymap.set("n", "<leader>fm", function() vim.lsp.buf.format() end, opts)
@@ -82,7 +85,7 @@ require("mason").setup({})
 -- so you do NOT call vim.lsp.enable yourself. It only enables servers actually
 -- installed via Mason.
 require("mason-lspconfig").setup({
-    ensure_installed = { "zls", "clangd", "neocmake", "ols", "omnisharp", "lua_ls", "slangd" },
+    ensure_installed = { "zls", "clangd", "neocmake", "ols", "csharp_ls", "lua_ls", "slangd", "jsonls" },
     automatic_enable = {
         exclude = { "cmake" },
     },
@@ -93,7 +96,7 @@ require("mason-lspconfig").setup({
 -- ---------------------------------------------------------------------------
 -- vim.lsp.config() MERGES your overrides on top of nvim-lspconfig's defaults
 -- (found in its lsp/ directory). Servers you don't list here (zls, neocmake,
--- ols, omnisharp) still work with their defaults.
+-- ols, csharp_ls) still work with their defaults.
 
 vim.lsp.config("clangd", {
     cmd = { "clangd" },
@@ -110,6 +113,18 @@ vim.lsp.config("lua_ls", {
             diagnostics = {
                 globals = { "vim" },
             },
+        },
+    },
+})
+
+vim.lsp.config("jsonls", {
+    init_options = {
+        provideFormatter = true,
+    },
+    settings = {
+        json = {
+            format = { enable = true },
+            validate = { enable = true },
         },
     },
 })

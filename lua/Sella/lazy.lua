@@ -70,6 +70,42 @@ require("lazy").setup({
         build = ":TSUpdate",
     },
 
+    -- refactoring (Treesitter + LSP powered extract function / variable)
+    {
+        "ThePrimeagen/refactoring.nvim",
+        dependencies = {
+            "lewis6991/async.nvim",
+        },
+        lazy = false,
+        config = function()
+            local refactoring = require("refactoring")
+
+            vim.keymap.set({ "n", "x" }, "<leader>re", function()
+                return refactoring.extract_func()
+            end, { expr = true, desc = "Extract Function" })
+
+            vim.keymap.set({ "n", "x" }, "<leader>rE", function()
+                return refactoring.extract_func_to_file()
+            end, { expr = true, desc = "Extract Function To File" })
+
+            vim.keymap.set({ "n", "x" }, "<leader>rv", function()
+                return refactoring.extract_var()
+            end, { expr = true, desc = "Extract Variable" })
+
+            vim.keymap.set({ "n", "x" }, "<leader>ri", function()
+                return refactoring.inline_var()
+            end, { expr = true, desc = "Inline Variable" })
+
+            vim.keymap.set({ "n", "x" }, "<leader>rI", function()
+                return refactoring.inline_func()
+            end, { expr = true, desc = "Inline Function" })
+
+            vim.keymap.set({ "n", "x" }, "<leader>rr", function()
+                refactoring.select_refactor()
+            end, { desc = "Select Refactor" })
+        end,
+    },
+
     --cmkae-tools
     {
         "Civitasv/cmake-tools.nvim"
